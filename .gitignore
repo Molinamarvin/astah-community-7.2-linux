@@ -1,5 +1,5 @@
 build/
 dist/
+*.deb
 app/
 astah.png
-*.deb

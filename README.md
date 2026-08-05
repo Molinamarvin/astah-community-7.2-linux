@@ -1,79 +1,52 @@
-# Astah Community 7.2 — frnsvh version
+# Astah Community 7.2 Linux — frnsvh version
 
-Proyecto para construir un paquete `.deb` de Astah Community 7.2 en Zorin OS/Ubuntu.
+Empaquetado para Zorin OS y Ubuntu.
 
-## Requisitos
+## Instalación pública
 
-La instalación funcional de Astah debe existir en:
+```bash
+curl -fsSL https://raw.githubusercontent.com/Molinamarvin/astah-community-7.2-linux/main/install.sh | bash
+```
+
+## Construir y publicar una release
+
+La aplicación fuente debe existir localmente en:
 
 ```text
 ~/Aplicaciones/astah-community-7.2/
 ├── app/
-│   ├── astah-community.jar
-│   ├── astah-api.jar
-│   ├── lib/
-│   └── ...
 └── astah.png
 ```
 
-Java 21 puede continuar como la versión predeterminada. El paquete usa Java 8 únicamente al abrir Astah.
-
-## Construir el `.deb`
+Después:
 
 ```bash
-chmod +x build-deb.sh
-./build-deb.sh
+chmod +x build-deb.sh publish-release.sh install.sh
+./publish-release.sh 7.2.0
 ```
 
-El resultado se crea en:
+El script:
 
-```text
-dist/astah-community-frnsvh_7.2.0_amd64.deb
-```
+1. construye el `.deb`;
+2. crea o actualiza la Release `v7.2.0`;
+3. adjunta el paquete;
+4. abre la Release en el navegador.
 
-## Instalar
+## Instalación manual
 
 ```bash
+VERSION=7.2.0 ./build-deb.sh
 sudo apt install ./dist/astah-community-frnsvh_7.2.0_amd64.deb
 ```
 
-## Ejecutar
-
-Desde el menú de aplicaciones o con:
-
-```bash
-astah-community-frnsvh
-```
-
-## Desinstalar
+## Desinstalación
 
 ```bash
 sudo apt remove astah-community-frnsvh
 ```
 
-## Publicar en GitHub
+## Importante
 
-1. Cree un repositorio vacío.
-2. Suba este proyecto.
-3. Construya el `.deb` localmente.
-4. Cree una Release con etiqueta `v7.2.0`.
-5. Adjunte el archivo:
-   `astah-community-frnsvh_7.2.0_amd64.deb`
-
-Después, edite `install-from-github.sh` y cambie:
-
-```bash
-REPO="USUARIO/REPOSITORIO"
-```
-
-La instalación remota será:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/USUARIO/REPOSITORIO/main/install-from-github.sh | bash
-```
-
-## Nota legal
-
-Antes de publicar en un repositorio público el contenido de `app/` o el paquete `.deb`,
-revise la licencia de Astah Community. Este proyecto de empaquetado no concede permiso
-para redistribuir archivos propietarios.
+Los archivos propietarios de Astah no se guardan en este repositorio. La construcción
+se realiza localmente desde una instalación existente. Revise la licencia antes de
+publicar el `.deb` en una Release pública.
